@@ -1,5 +1,60 @@
 # RIDE — Velo Reimagined
 
+## Lesson 08 pre-review QA — 2026-12-03
+
+Current scope: inspect every existing screen and recovery path, navigation/authentication/Saved, source freshness and accessibility. Preserve the approved carbon/forest/lime moodboard, existing features and database ownership boundaries. Fix only reproducible technical defects; do not redesign, add features, change remote settings, commit or push.
+
+Baseline: clean working tree, 97 passing tests and TypeScript passing. The current online Expo dependency check recommends seven package updates; the earlier Phase 5 compatibility result is historical. Record exact evidence and remaining device checks in `docs/LESSON08_QA.md`. Targeted regressions will cover retained-cache labels during refresh, clock-skew freshness, and Map recovery when station coordinates are absent.
+
+Outcome: **104 tests pass**, TypeScript and both native bundle exports pass. Fixed the targeted state defects, Map fallback attribution/retry wording, and pressed-label contrast. Expo's seven package recommendations remain unresolved; no dependencies were changed. Source-level accessibility inspection is complete, but native layout/VoiceOver, real task timing and hosted provider/RLS verification are not. See [the dated audit](docs/LESSON08_QA.md) for distinct findings, fixes and untested assumptions. No new features, redesign, remote changes, commits or pushes.
+
+## Review feedback
+
+Leave these fields empty until a real tester completes a session. Copy this template per session; keep audit hypotheses separate from observed behaviour. Do not record credentials, tokens or confirmation links.
+
+| Field | Real tester observation |
+| --- | --- |
+| Tester ID (anonymous) | |
+| Date / course week | |
+| Device / OS / app build | |
+| Text size / accessibility settings | |
+| Network / signed-in starting state | |
+| Task attempted | |
+| Completed without help? | |
+| Time to identify an available bike station | |
+| Actual steps / wrong turns / hesitation | |
+| What the tester said (exact quote) | |
+| Observed blocker or error | |
+| Screenshot / recording reference (with consent) | |
+| Severity / agreed follow-up | |
+| Owner / target week | |
+| Retest result | |
+
+## Week 9 action plan
+
+Course-week labels, not assumed calendar dates. Priorities are audit recommendations, not tester feedback.
+
+| Priority | Action | Completion evidence |
+| --- | --- | --- |
+| Must | Complete the safe QA fixes and all automated checks; review Expo's seven recommended updates as a coordinated SDK 58 maintenance change before the review build. | Regressions pass; record exact dependency-check outcome and native bundle/device results after any update. |
+| Must | Verify hosted favourites setup and two-account isolation using the existing owner-run procedure; confirm working email login/confirmation for the review account. | Owner records dashboard/migration state and real account A/B results; no secrets in notes. |
+| Must | Run the find-a-bike task on a physical iPhone from a restored session, including Map/List, selection, details and Directions. | Record unassisted completion, time against the 10-second goal, wrong turns and failures in Review feedback. |
+| Must | Test first-load failure, cached offline recovery, retry cooldown, Saved write failure and sign-out/account switch. | Actual device observations and recovery outcomes. |
+| Should | Test VoiceOver, largest Dynamic Type and a small home-indicator iPhone; check keyboard, preview scrolling, touch targets and modal focus. | Screen-specific issues recorded, with reproduction steps. |
+| Should | Observe whether testers discover search in List and understand station clusters, cached data and Saved's default bike emphasis. | Real observations before any UX decision. |
+| Could | Collect consented screenshots/video of the existing flow and identify repeated findings. | Evidence for the review; no feature expansion. |
+
+## Week 10 action plan
+
+| Priority | Action | Completion evidence |
+| --- | --- | --- |
+| Must | Triage real week 9 feedback; fix confirmed core-task blockers within the agreed scope and retest them. | Before/after reproduction and tester retest; new features require a separate decision. |
+| Must | Repeat tests, TypeScript, Expo dependency check and native bundles against the exact review build; repeat iPhone smoke tests after changes. | Dated results, build/version and unresolved issues listed honestly. |
+| Must | Rehearse the lesson review with a working phone, login access, attribution, current docs and an honest offline fallback. | Full demo completed on the intended device. |
+| Should | Verify Android navigation/maps/accessibility and configured development-build OAuth if those are part of the demo. | Real success/cancel/error observations; otherwise explicitly exclude from verified claims. |
+| Should | Resolve remaining documentation ambiguity and smaller confirmed usability defects; remeasure the find-a-bike task. | Updated feedback rows and repeat timing, without invented improvement claims. |
+| Could | Assemble existing screenshots, presentation/demo material and a secrets-free source ZIP without node_modules. | Locally reviewed artifacts; no automatic commit, push or upload. |
+
 ## Assignment
 Minor Visual Code (2026–2027), Option 1: Velo Antwerpen. React Native / Expo. A fresh UI (do not reuse original Velo Antwerpen styling). Every station needs a dedicated details screen showing available bikes and parking spots. Phase 4.3 authorizes Supabase authentication and per-user favourites with RLS; no custom backend.
 
@@ -18,31 +73,31 @@ Within 10 seconds, choose **Find a bike** or **Find a dock**, discover a suitabl
 ## Key UX decision
 The first screen presents two explicit goals. A station's visibility and ordering depend on the selected mode; never imply that availability is guaranteed, or that the API can reserve a bicycle.
 
-## Screens
-1. **Home / Choose mode** — Find a bike or Find a dock; quick shortcut to recently used/favourite stations.
-2. **Explore / Map & list** — map with station pins, segmented modes, search by station, nearby sorting (with permission); no-location fallback to all stations.
+## Screens (as built for Lesson 08 review)
+1. **Authentication / entry** — restore a session or log in/sign up, then open Explore. No separate Home screen.
+2. **Explore / Map & list** — real map with station pins, segmented modes, station-name search and availability sorting/filtering in List. No GPS permission or nearby-distance sorting.
 3. **Station Details** — station name, available bikes (`free_bikes`), free docks (`empty_slots`), last data timestamp, favourite toggle, open directions, and availability status. Required for every station via dynamic route `station/[id]`.
 4. **Saved** — account-owned station IDs persisted in Supabase, current counts from the shared CityBikes cache; no private on-device disk copy in Phase 4.3.
-5. **Settings / About** — location permissions guidance, data-source acknowledgement, freshness and limitations.
+5. **Account** — current account and sign-out. Data-source acknowledgement, freshness and limitations live in the existing data panel and station/list/Saved content; no separate Settings screen.
 
 ## Full user flows
 ### A. Borrow a bike
-Launch → Home → Find a bike → Explore (stations filtered/sorted for bikes) → Station pin/card → Station Details → Open directions (external map) → return to app.
+Launch → restore session or log in → Explore → Find a bike (stations filtered/sorted for bikes) → Station pin/card → Station Details → Open directions (external map) → return to app.
 
 ### B. Return a bike
-Launch → Home → Find a dock → Explore (stations filtered/sorted for free docks) → Station pin/card → Station Details → Open directions.
+Launch → restore session or log in → Explore → Find a dock (stations filtered/sorted for free docks) → Station pin/card → Station Details → Open directions.
 
 ### C. Save a station
 Station Details or selected preview → Tap save → acknowledge Supabase write → Saved → Select saved station → Station Details. Persist only the user's UUID and station ID; counts remain public CityBikes data.
 
 ### D. No location permission
-Launch → deny permission → Antwerp-wide map/list still works → optional manual list search → Station Details.
+RIDE requests no location permission → Antwerp-wide map/list works → optional manual list search → Station Details. External directions handle the origin and any permissions in the maps app.
 
 ### E. No bikes or docks
 Current mode → no stations fulfilling chosen criteria → explain situation, offer other stations/list, switch mode or refresh. Display zero explicitly, not as an absent value.
 
 ### F. Network error
-App fetch fails → explain weather/data is unavailable (use bike-data wording) → retry action; if cached stations exist, show cached data labelled with its timestamp.
+Station fetch fails → explain data is unavailable → retry action; if cached stations exist, keep them visible and labelled with their timestamp, including while a retry is pending.
 
 ## API documentation
 - Base: `https://api.citybik.es/v2/`

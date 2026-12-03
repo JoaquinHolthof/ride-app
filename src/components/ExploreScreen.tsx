@@ -32,7 +32,7 @@ interface Props {
 
 function EmptyResults({ feed, state, dispatch }: Pick<Props, 'feed' | 'state' | 'dispatch'>) {
   if (!feed.data && !feed.error) return <StateMessage loading title="Finding your next ride" description="Loading Velo Antwerpen stations…" />;
-  if (!feed.data && feed.error) return <StateMessage title="Can’t load stations" description="Check your connection and use Try again above." />;
+  if (!feed.data && feed.error) return <StateMessage title="Can’t load stations" description="Check your connection, then retry when refresh is available." />;
   if (state.query.trim() || state.filter !== 'all') return <View>
     <StateMessage title="No matching stations" description="Try another station name or change your availability filter." />
     <ActionButton label="Clear search & filter" onPress={() => dispatch({ type: 'clear' })} />
@@ -91,6 +91,7 @@ export function ExploreScreen(props: Props) {
   const controls = <ExploreControls {...props} />;
   const empty = <EmptyResults feed={feed} state={state} dispatch={dispatch} />;
   const unmapped = stations.filter(station => !hasCoordinates(station)).length;
+  const hasMapStations = stations.length > unmapped;
   const [mapHeight, setMapHeight] = useState(height * 0.7);
   const [previewHeight, setPreviewHeight] = useState(0);
   const filtered = !!state.query.trim() || state.filter !== 'all';
@@ -100,15 +101,22 @@ export function ExploreScreen(props: Props) {
       <StationList {...props} header={controls} empty={empty} />
     </KeyboardAvoidingView> :
       <View testID="explore-map-viewport" style={styles.mapArea} onLayout={event => setMapHeight(event.nativeEvent.layout.height)}>
-        {stations.length > 0 ? <StationMap stations={stations} mode={state.mode} selectedId={selected?.id ?? null}
+        {hasMapStations ? <StationMap stations={stations} mode={state.mode} selectedId={selected?.id ?? null}
           onSelect={onSelect} initialRegion={region} onRegionChange={onRegionChange}
           focusKey={`${state.filter}|${state.query.trim()}`} fitOnMount={filtered} bottomInset={selected ? previewHeight + Spacing.md : 0} />
-          : <ScrollView contentContainerStyle={styles.empty}>{empty}<DataStatus {...feed} /></ScrollView>}
-        {stations.length > 0 && <View pointerEvents="box-none" style={styles.mapToolbar}>
+          : <ScrollView contentContainerStyle={styles.empty}>
+            {stations.length > 0 ? <>
+              <StateMessage title="No map locations" description="These stations have no usable coordinates. Their bike and dock counts are still available in List." />
+              <ActionButton label="Show stations in List" onPress={() => dispatch({ type: 'view', value: 'list' })} />
+            </> : empty}
+            <DataStatus {...feed} />
+            <SourceCredit />
+          </ScrollView>}
+        {hasMapStations && <View pointerEvents="box-none" style={styles.mapToolbar}>
           <MapDataPanel feed={feed} unmapped={unmapped} />
           {filtered && <ActionButton label="Filtered · edit" variant="secondary" onPress={() => dispatch({ type: 'view', value: 'list' })} />}
         </View>}
-        {selected && <View style={[styles.preview, { maxHeight: Math.max(100, mapHeight * 0.5) }]}
+        {hasMapStations && selected && <View style={[styles.preview, { maxHeight: Math.max(100, mapHeight * 0.5) }]}
           onLayout={event => setPreviewHeight(event.nativeEvent.layout.height)}>
           <ScrollView bounces={false} keyboardShouldPersistTaps="handled">
             <StationPreview station={selected} mode={state.mode} onOpen={() => onOpen(selected)}

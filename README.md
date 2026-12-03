@@ -2,6 +2,16 @@
 
 A mobile-first React Native / Expo app for AP University's Minor Visual Code assignment. Built with Expo SDK 58, Expo Router and TypeScript, using the original carbon/forest/electric-lime design in `MOODBOARD.md`.
 
+## Lesson 08: pre-review QA — 2026-12-03
+
+Read [the complete audit](docs/LESSON08_QA.md) for the screen-state matrix, verified fixes, remaining findings, contrast measurements, exact changed files and phone review procedure. [PLAN.md](PLAN.md) now contains blank **Review feedback** fields and week 9/week 10 **Must / Should / Could** priorities. No tester observations were invented.
+
+Safe corrections preserve cached warnings during refresh, avoid fresh claims for future timestamps, offer List recovery when matching stations lack coordinates, retain attribution in Map fallback states, and improve pressed-label contrast without redesigning the app.
+
+**Current validation:** 104 tests and TypeScript pass; iOS/Android bundles export successfully. **The online Expo dependency check exits 1 with seven recommended package updates**; the exact installed/recommended versions are in the audit. No packages were changed. Earlier phase results below are dated historical evidence, not today's compatibility result.
+
+Native layout/VoiceOver, real task timing and hosted provider/RLS verification remain pending. No remote settings, features, commits or pushes were added. Use the existing [auth](docs/AUTH_SETUP.md) and [favourites](docs/FAVOURITES_SETUP.md) setup procedures for owner-run verification.
+
 ## Phase 5: mobile UI polish — 2026-11-26
 
 RIDE now uses persistent **Explore / Saved / Account** tabs, with Map/List inside Explore. Station previews, details and Saved use accessible bookmarks beside station names. Details feature larger counts and clearer hierarchy; native marker callouts are suppressed in favour of RIDE's preview. Compact data indicators distinguish fresh, cached, loading, connection and service-error states, with refresh/retry and CityBikes attribution retained.
@@ -256,8 +266,10 @@ Scan the terminal QR code on your iPhone and open Expo Go. If a project server i
 | `src/api/citybikes.ts` | API/station interfaces, validation, HTTPS request, timeout and errors |
 | `src/state/stations.ts` | Shared session cache, request deduplication, refresh transitions and cooldown |
 | `src/hooks/use-stations.ts` | React subscription, initial load and local age-label clock |
-| `src/app/index.tsx` | Station FlatList, stable ID keys, loading/empty states and pull-to-refresh |
-| `src/app/station/[id].tsx` | Resolve route ID against shared real data; detail, missing-station and cold-link states |
+| `src/app/(tabs)/(explore)/index.tsx` | Explore controller: mode, search/filter, camera and station selection |
+| `src/components/ExploreScreen.tsx` | Map/List rendering, stable-ID FlatList, recovery states and pull-to-refresh |
+| `src/screens/StationDetailScreen.tsx` | Shared selected-station details, missing-station/cold-link states and origin-aware Back |
+| `src/app/(tabs)/_layout.tsx` | Explore/Saved/Account tab shell; Explore and Saved each own their detail stack |
 | `src/components/StationCard.tsx` | Reusable station card receiving data and selection callback via props |
 | `src/components/` | Shared availability counts, action buttons, data status, empty/loading messages and attribution |
 | `src/utils/station-display.ts` | Availability and age labels |
@@ -278,7 +290,7 @@ The existing API/cache/hook, Router layout, theme tokens, `AGENTS.md` and `MOODB
 
 ## Fetching and caching
 
-The sole station endpoint is https://api.citybik.es/v2/networks/velo-antwerpen. No API key, custom backend or login is required.
+The sole station endpoint is https://api.citybik.es/v2/networks/velo-antwerpen. This public endpoint requires no API key or login; RIDE itself requires Supabase authentication under the approved app scope.
 
 The in-memory cache is shared across list and detail. Fresh data is reused for 60 seconds. Manual refresh bypasses freshness, with a minimum 15-second request interval and in-flight deduplication to avoid repeated requests. Requests time out after 12 seconds. HTTP 429 honours Retry-After (at least 60 seconds). Local age/cooldown labels update without network requests; there is no polling.
 

@@ -1,5 +1,9 @@
 # RIDE — Userflow
 
+## Lesson 08 QA scope — 2026-12-03
+
+Keep the Phase 5 flow and design. Verify all existing empty/loading/error/offline/retry states. The QA corrections retain cached-data warnings while a refresh is pending, avoid claiming freshness when timestamps are ahead of the device clock, and provide the existing List route when none of the matching stations can be placed on Map. Map failure/empty states retain CityBikes attribution. Real user observations belong in PLAN.md's blank Review feedback template; phone outcomes are not assumed from automated tests.
+
 ## Phase 5 tab navigation and mobile polish
 
 Signed-in app → persistent Explore / Saved / Account tabs. Explore retains Map/List, mode/search/filter, camera and selection state when changing tabs. Details open inside Explore or Saved and return to the originating tab; bottom tabs remain visible. Login, signup and callback screens remain outside the protected tab shell.

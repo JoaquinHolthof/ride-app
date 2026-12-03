@@ -4,6 +4,27 @@ Sources: AP Hogeschool Minor Visual Code, Lesson 06 (Plan an App), Lesson 07 (Re
 
 Status: [x] drafted / [ ] requires work or physical verification. Mark complete only after evidence exists.
 
+## Lesson 08 pre-review QA — 2026-12-03 (current)
+
+This section is the current evidence record. Earlier phase checklists are historical: do not recreate/reset the working app, implement obsolete local-only favourites, or infer permission to commit/push from them. Supabase/Auth scope remains authorized; hosted/device verification is separate.
+
+- [x] Read project guidance/plans and audit every existing screen, auth/navigation/Saved boundaries and existing tests. See [the screen-state matrix](docs/LESSON08_QA.md).
+- [x] Reproduce and fix cached-warning loss during refresh, false freshness for future timestamps, no-coordinate Map recovery, missing attribution/incorrect retry placement guidance in Map fallback states.
+- [x] Measure text/status-token contrast and correct pressed tab/refresh labels to approximately 4.78:1; retain palette and layout.
+- [x] Inspect app touch targets, text-scaling configuration, safe-area ownership, keyboard avoidance and accessibility semantics in source. This does not mark physical accessibility testing complete.
+- [x] `npm test`: **104 passed, 0 failed** (97 existing + 7 new QA tests, including local RLS regressions).
+- [x] `npx tsc --noEmit` passes; iOS/Android Hermes exports pass in `.expo/lesson08-export`; `git diff --check` passes.
+- [x] Run online `npx expo install --check`: exit 1, seven recommended updates recorded in the QA report. No package or lockfile changes.
+- [ ] Resolve/review the seven Expo package recommendations in a coordinated SDK 58 maintenance pass and rerun checks/device smoke tests; compatibility check is **not currently passing**.
+- [x] Add an empty **Review feedback** template and week 9/week 10 **Must / Should / Could** action plans to PLAN.md. No invented tester observations.
+- [x] Separate confirmed fixes, source-derived UX concerns and untested assumptions in [LESSON08_QA.md](docs/LESSON08_QA.md); update current README/flow guidance.
+- [ ] Observe and time a real find-a-bike task; record actual feedback in PLAN.md. No 10-second success claim yet.
+- [ ] Verify small-iPhone portrait, largest Dynamic Type, VoiceOver/modal focus, map gestures, keyboard/safe areas and native pin targets. App orientation is portrait.
+- [ ] Verify hosted favourites persistence/two-account isolation and email/Google redirects with the proper build and existing setup guides.
+- [ ] Verify Android on a physical device; successful bundles do not demonstrate native UI behaviour.
+
+No new features, redesign, dependencies, remote changes, commits or pushes in this audit.
+
 ## Phase 1: Concept BEFORE code (Lesson 06 pp. 23–29)
 - [x] Define target user and situation (student/resident, street, hurry, one hand).
 - [x] Define one clear core task (find bike or dock and inspect live numbers in ten seconds).

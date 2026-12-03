@@ -22,7 +22,7 @@ export function RideTabBar({ state, descriptors, emitter, navigateToTab, insets 
           const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (!selected && !event.defaultPrevented) navigateToTab(route.key);
         }} onLongPress={() => emitter.emit({ type: 'tabLongPress', target: route.key })}
-        style={({ pressed }) => [styles.tab, selected && styles.selected, pressed && { opacity: 0.65 }]}>
+        style={({ pressed }) => [styles.tab, selected && styles.selected, pressed && { opacity: 0.7 }]}>
         <RideIcon name={icon} color={selected ? Colors.accent : Colors.textSecondary} />
         <Text style={[styles.label, selected && { color: Colors.accent }]}>{label}</Text>
       </Pressable>;

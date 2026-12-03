@@ -41,7 +41,7 @@ export function SavedScreen({ favourites, feed, mode, onExplore, onOpen }: Props
           <Pressable accessibilityRole="button" accessibilityLabel={favourites.error ? 'Retry saved stations' : 'Refresh saved stations'}
             disabled={favourites.isFetching || favourites.pendingId !== null}
             accessibilityState={{ disabled: favourites.isFetching || favourites.pendingId !== null, busy: favourites.isFetching }}
-            onPress={() => { void favourites.refresh(); }} style={({ pressed }) => [{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 }, pressed && { opacity: 0.6 }]}>
+            onPress={() => { void favourites.refresh(); }} style={({ pressed }) => [{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: 8 }, pressed && { opacity: 0.7 }]}>
             <Text style={styles.muted}>{favourites.isFetching ? 'Syncing…' : favourites.error ? 'Retry' : 'Refresh'}</Text>
           </Pressable>
         </View>

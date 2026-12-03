@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Colors, Spacing, Typography } from '@/constants/theme';
 import type { StationsState } from '@/state/stations';
 import { ageLabel } from '@/utils/station-display';
-import { dataStatus } from '@/utils/data-status';
+import { dataFreshness, dataStatus } from '@/utils/data-status';
 import { ActionButton } from './ActionButton';
 
 interface Props extends StationsState {
@@ -14,7 +14,7 @@ interface Props extends StationsState {
 export function DataStatus({ data, isFetching, error, retryAt, now, refresh, compact = false }: Props) {
   const cooldown = Math.max(0, Math.ceil((retryAt - now) / 1000));
   const status = dataStatus({ data, isFetching, error, retryAt, now });
-  const cached = data && (error || status.kind === 'cached');
+  const cached = data && (error || dataFreshness(data, now).kind === 'cached');
   const refreshLabel = isFetching ? 'Refreshing…' : cooldown > 0 ? `Refresh in ${cooldown}s` : error ? 'Try again' : 'Refresh';
   return (
     <View style={styles.container}>
@@ -23,7 +23,7 @@ export function DataStatus({ data, isFetching, error, retryAt, now, refresh, com
         <Text style={[styles.meta, { flex: 1 }]}>{status.label}</Text>
         {compact && <Pressable accessibilityRole="button" accessibilityLabel={refreshLabel + ' station data'}
           disabled={isFetching || cooldown > 0} accessibilityState={{ disabled: isFetching || cooldown > 0, busy: isFetching }}
-          onPress={() => { void refresh(); }} style={({ pressed }) => [styles.refresh, pressed && { opacity: 0.6 }]}>
+          onPress={() => { void refresh(); }} style={({ pressed }) => [styles.refresh, pressed && { opacity: 0.7 }]}>
           <Text style={styles.meta}>{refreshLabel}</Text>
         </Pressable>}
       </View>
