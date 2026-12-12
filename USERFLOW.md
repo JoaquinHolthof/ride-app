@@ -1,5 +1,19 @@
 # RIDE — Userflow
 
+## Release polish — 2026-12-12
+
+Correct the confirmed List → Map → List remount while retaining existing mode, query, filter, selection, map camera and origin stacks. Keep the visited list mounted but hidden from interaction/accessibility while Map is active; cold Map entry need not mount it. Device scrolling, viewport changes and keyboard behaviour still require a physical retest. No disk persistence or new product flow is introduced.
+
+## Final readiness audit — 2026-12-12
+
+Feature freeze preserves the Phase 5 navigation and approved visual direction. Audit tab/detail return, Map/List switching and scroll position separately: retained query/mode/camera does not itself prove retained list offset. Record unsupported restoration and native transition/gesture checks explicitly in `docs/FINAL_READINESS.md`; no new navigation or animation flows are authorized by this audit.
+
+Finding: the List FlatList unmounts on switching to Map, so List → Map → List resets its offset. Tab/detail retention is supported by existing route structure but still needs native verification. Filtered Map remounts deliberately fit the matching stations. Camera state and callback completion rendering received lint fixes without new routes or changes to auth processing; final evidence is in [FINAL_READINESS.md](docs/FINAL_READINESS.md).
+
+## Runtime warning recovery — 2026-12-03
+
+Keep all existing routes and screen designs. Restore securely before opening protected content; a stalled restore must reach the existing error/Retry screen rather than spin indefinitely. Refresh only after a usable session is restored and while the native app is active. Each auth HTTP request/body has a 10-second deadline; initial restoration offers the existing Retry screen after 15 seconds. Network failure preserves encrypted session storage; SDK single-flight/backoff/cooldown controls retries. A Retry during the 60-second SDK failure cooldown may return the same error without another network request. Signing out or changing accounts must beat late refresh results. Detail deep links retain Explore or Saved as their Back destination through SDK 58 anchors.
+
 ## Lesson 08 QA scope — 2026-12-03
 
 Keep the Phase 5 flow and design. Verify all existing empty/loading/error/offline/retry states. The QA corrections retain cached-data warnings while a refresh is pending, avoid claiming freshness when timestamps are ahead of the device clock, and provide the existing List route when none of the matching stations can be placed on Map. Map failure/empty states retain CityBikes attribution. Real user observations belong in PLAN.md's blank Review feedback template; phone outcomes are not assumed from automated tests.

@@ -53,7 +53,8 @@ test('restores a persisted session, handles token refresh and sign out, and clea
   assert.equal(authAccess(h.states.at(-1)).protected, false);
   h.change('background'); await tick();
   h.change('active'); await tick();
-  assert.deepEqual(h.refresh, ['start', 'stop', 'start']);
+  // No refresh while restoring or after sign-out, even on another foreground event.
+  assert.deepEqual(h.refresh, ['stop', 'start', 'stop']);
   h.stop(); await tick();
   assert.equal(h.cleaned(), true);
   assert.equal(h.refresh.at(-1), 'stop');

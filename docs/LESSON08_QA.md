@@ -4,6 +4,8 @@ Audit date: **3 December 2026**. Baseline: `d525bd4` on `main`, clean working tr
 
 This is a **source, automated state-rendering and bundle audit**, not a physical-device usability test. No tester session, native visual inspection, live login/provider flow, hosted SQL or two-account remote attack test was performed. No user feedback has been invented. The blank observation template and week 9/week 10 Must / Should / Could plans are in [PLAN.md](../PLAN.md).
 
+**Subsequent dependency maintenance, 3 December 2026:** the seven recommendations below have now been applied within SDK 58. All 104 tests, TypeScript, Expo dependency check and both native exports pass. A critical Windows tooling advisory was also resolved; three moderate fingerprint/minimatch entries remain. See [the current dependency audit](SDK58_DEPENDENCY_AUDIT.md). The versions and failed dependency-check result below describe this earlier QA snapshot.
+
 ## 1. Verified fixes
 
 Seven new regression/audit tests are in [review-qa.test.cjs](../tests/review-qa.test.cjs). Four regression cases failed before the functional fixes; the pressed-contrast test also failed before the opacity correction. All now pass.

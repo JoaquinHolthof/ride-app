@@ -8,8 +8,9 @@ export default function SavedRoute() {
   const { mode } = useLocalSearchParams<{ mode?: string }>();
   const selectedMode = mode === 'docks' ? 'docks' : 'bikes';
   const favourites = useFavourites();
+  const refreshFavourites = favourites.refresh;
   const feed = useStations();
-  useFocusEffect(useCallback(() => { void favourites.refresh(); }, [favourites.refresh]));
+  useFocusEffect(useCallback(() => { void refreshFavourites(); }, [refreshFavourites]));
   return <SavedScreen favourites={favourites} feed={feed} mode={selectedMode}
     onExplore={() => router.navigate('/(tabs)/(explore)')}
     onOpen={station => router.push({ pathname: '/(tabs)/(saved)/station/[id]', params: { id: station.id, mode: selectedMode } })} />;

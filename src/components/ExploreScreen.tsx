@@ -94,13 +94,23 @@ export function ExploreScreen(props: Props) {
   const hasMapStations = stations.length > unmapped;
   const [mapHeight, setMapHeight] = useState(height * 0.7);
   const [previewHeight, setPreviewHeight] = useState(0);
+  const [listVisited, setListVisited] = useState(state.view === 'list');
+  // Retain the native FlatList after its first visit. Unmounting it on Map
+  // discarded its scroll position, even though search and mode were retained.
+  if (state.view === 'list' && !listVisited) setListVisited(true);
+  const listVisible = state.view === 'list';
   const filtered = !!state.query.trim() || state.filter !== 'all';
   return <SafeAreaView edges={['top', 'left', 'right']} style={styles.safeArea}>
     <ExploreHeader state={state} dispatch={dispatch} />
-    {state.view === 'list' ? <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <StationList {...props} header={controls} empty={empty} />
-    </KeyboardAvoidingView> :
-      <View testID="explore-map-viewport" style={styles.mapArea} onLayout={event => setMapHeight(event.nativeEvent.layout.height)}>
+    <View style={styles.viewport}>
+      {(listVisited || listVisible) && <KeyboardAvoidingView key="station-list" testID="explore-list-viewport"
+        style={[styles.viewport, !listVisible && styles.hiddenList]} enabled={listVisible}
+        pointerEvents={listVisible ? 'auto' : 'none'} accessibilityElementsHidden={!listVisible}
+        importantForAccessibility={listVisible ? 'auto' : 'no-hide-descendants'}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <StationList {...props} header={controls} empty={empty} />
+      </KeyboardAvoidingView>}
+      {!listVisible && <View key="station-map" testID="explore-map-viewport" style={styles.mapArea} onLayout={event => setMapHeight(event.nativeEvent.layout.height)}>
         {hasMapStations ? <StationMap stations={stations} mode={state.mode} selectedId={selected?.id ?? null}
           onSelect={onSelect} initialRegion={region} onRegionChange={onRegionChange}
           focusKey={`${state.filter}|${state.query.trim()}`} fitOnMount={filtered} bottomInset={selected ? previewHeight + Spacing.md : 0} />
@@ -124,6 +134,7 @@ export function ExploreScreen(props: Props) {
           </ScrollView>
         </View>}
       </View>}
+    </View>
   </SafeAreaView>;
 }
 
@@ -149,6 +160,10 @@ const styles = StyleSheet.create({
   meta: { ...Typography.label, color: Colors.textSecondary },
   list: { flexGrow: 1, padding: Spacing.md, width: '100%', maxWidth: Layout.contentMaxWidth, alignSelf: 'center' },
   separator: { height: Spacing.md },
+  viewport: { flex: 1, minHeight: 0 },
+  // Keep the viewport dimensions while hidden so native scrolling isn't clamped
+  // by a zero-height display:none layout. Map is the only interactive surface.
+  hiddenList: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0, opacity: 0 },
   mapArea: { flex: 1, minHeight: 0, overflow: 'hidden' },
   empty: { padding: Spacing.md },
   mapToolbar: { position: 'absolute', top: Spacing.sm, left: Spacing.sm, right: Spacing.sm,

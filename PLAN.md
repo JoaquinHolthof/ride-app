@@ -1,12 +1,36 @@
 # RIDE — Velo Reimagined
 
+## Final branding and release polish — 2026-12-12
+
+Preserve the approved carbon/forest/lime moodboard, feature freeze and existing auth/data/navigation architecture. Inventory actual branding files and document SDK 58 formats, dimensions, safe areas and exact original-artwork paths; do not generate artwork or configure nonexistent files. Compare all seven current Expo recommendations with installed versions and upstream changes before applying the coordinated SDK 58-compatible set through Expo CLI. Correct the confirmed Explore List remount/scroll loss without changing filtering, data fetching, map gestures or routes. Run regression tests, lint, types, compatibility and native exports; update the final report with device/artwork limits. Preserve existing staged work; no Supabase settings, forced upgrades, commits or pushes.
+
+Outcome: all seven recommendations resolved within SDK 58; **127 tests**, lint, TypeScript, compatibility/dependency tree and both native exports pass. Visited Explore List remains mounted across Map/List; native offset verification is pending. [Branding handoff](assets/branding/README.md) defines original asset paths and exact delivery specifications; no original artwork is present, so active asset configuration stays unchanged. Three moderate audit findings, device/hosted proof and presentation evidence remain open. No commit/push or Supabase changes.
+
+## Lessons 09 & 10 final readiness audit — 2026-12-12
+
+Feature freeze: retain the approved Figma/moodboard direction, carbon/forest/lime palette and all existing flows. Inspect Supabase favourites, branding configuration/assets, feedback/freshness/navigation/scroll behaviour and every screen state. Configure the existing lint command if needed, fix valid lint findings and remove only demonstrably unused starter material/dependencies after checking runtime and peer requirements. Re-run lint, tests, TypeScript, Expo compatibility and native bundle exports. Record source/automated evidence separately from hosted database, device and real tester evidence in `docs/FINAL_READINESS.md` and `CHECKLIST.md`. Preserve pre-existing staged work; no auth architecture, Supabase settings/SQL, major UI flow, commit or push changes.
+
+Outcome: lint is configured and clean; **125 tests**, TypeScript, dependency tree and iOS/Android exports pass. Removed only unused Expo Device/Image and the unreferenced starter splash image. Current Expo compatibility reports **seven recommendations**; branding placeholders, List/Map scroll-offset reset and current hosted/device/presentation evidence remain open. See [FINAL_READINESS.md](docs/FINAL_READINESS.md) for all ten audit results, demo sequence and backup video checklist. No commit/push or remote changes.
+
+## SDK 58 runtime warning fix — 2026-12-03
+
+Preserve the approved carbon/forest/lime UI and current dependency versions. Verify the configured hostname without credentials, migrate the existing Supabase client from its legacy processLock option to the installed SDK's lockless coordination, and keep the serialized SecureStore adapter. Replace deprecated Router settings with equivalent anchors. Bound stalled auth transport/restoration, keep refresh foreground-only and deduplicated, and test refresh/sign-out/account-switch races, failure cooldowns and deep-link Back targets. No new features, remote settings, SQL, builds, commits or pushes.
+
+Outcome: removed the deprecated lock option, retained serialized secure persistence, migrated all three Router anchors, added 10-second auth transport and 15-second restoration deadlines, and deduplicated native foreground refresh. **123 tests pass** (19 new), TypeScript/Expo checks and both native exports pass. The configured hostname resolves through the workstation OS and Auth health returns **200** with the configured publishable key; the earlier iPhone DNS failure remains unverified. Full warning causes, evidence limits, changed files and phone steps: [RUNTIME_WARNINGS.md](docs/RUNTIME_WARNINGS.md). Dependency versions are unchanged in this task.
+
+## SDK 58 dependency compatibility maintenance — 2026-12-03
+
+Apply only the seven recommendations verified against the current SDK 58 CLI and official versioned documentation: Expo 58.1.1, Expo UI 58.1.0, Crypto 58.0.9, GlassEffect 58.0.6, Image 58.0.19, Router 58.0.34 and SplashScreen 58.0.15 (Expo-recommended tilde ranges). This is maintenance within SDK 58, not an SDK migration. Preserve React Native 0.88.1, Maps 1.29.11, Supabase 2.119.2, all UI/auth/database code and the approved moodboard. Use Expo CLI; inspect the lockfile, rerun all tests/TypeScript/dependency checks and both native exports, and document remaining warnings. No force-audit fix, native build, remote change, commit or push.
+
+Outcome: all seven recommended versions installed and SDK configuration remains **58.0.0**. A targeted transitive `cross-spawn` update **7.0.6 → 7.1.2**, within both parents' declared ranges, clears the pre-existing critical Windows tooling advisory. **104 tests**, TypeScript, Expo dependency check, dependency-tree check and iOS/Android Hermes exports pass. Three moderate findings remain in Expo's fingerprint/minimatch tooling chain; the available forced SDK downgrade is rejected. No application/configuration/SQL changes. See [the full version table, compatibility assessment and remaining warnings](docs/SDK58_DEPENDENCY_AUDIT.md). Phone and rebuilt-development-client smoke tests remain pending.
+
 ## Lesson 08 pre-review QA — 2026-12-03
 
 Current scope: inspect every existing screen and recovery path, navigation/authentication/Saved, source freshness and accessibility. Preserve the approved carbon/forest/lime moodboard, existing features and database ownership boundaries. Fix only reproducible technical defects; do not redesign, add features, change remote settings, commit or push.
 
 Baseline: clean working tree, 97 passing tests and TypeScript passing. The current online Expo dependency check recommends seven package updates; the earlier Phase 5 compatibility result is historical. Record exact evidence and remaining device checks in `docs/LESSON08_QA.md`. Targeted regressions will cover retained-cache labels during refresh, clock-skew freshness, and Map recovery when station coordinates are absent.
 
-Outcome: **104 tests pass**, TypeScript and both native bundle exports pass. Fixed the targeted state defects, Map fallback attribution/retry wording, and pressed-label contrast. Expo's seven package recommendations remain unresolved; no dependencies were changed. Source-level accessibility inspection is complete, but native layout/VoiceOver, real task timing and hosted provider/RLS verification are not. See [the dated audit](docs/LESSON08_QA.md) for distinct findings, fixes and untested assumptions. No new features, redesign, remote changes, commits or pushes.
+Outcome: **104 tests pass**, TypeScript and both native bundle exports pass. Fixed the targeted state defects, Map fallback attribution/retry wording, and pressed-label contrast. At the end of Lesson 08 QA, Expo's seven package recommendations remained unresolved and no dependencies had changed. The subsequent SDK 58 maintenance section above records their resolution. Source-level accessibility inspection is complete, but native layout/VoiceOver, real task timing and hosted provider/RLS verification are not. See [the dated audit](docs/LESSON08_QA.md) for distinct findings, fixes and untested assumptions. No new features, redesign, remote changes, commits or pushes.
 
 ## Review feedback
 
@@ -36,7 +60,7 @@ Course-week labels, not assumed calendar dates. Priorities are audit recommendat
 
 | Priority | Action | Completion evidence |
 | --- | --- | --- |
-| Must | Complete the safe QA fixes and all automated checks; review Expo's seven recommended updates as a coordinated SDK 58 maintenance change before the review build. | Regressions pass; record exact dependency-check outcome and native bundle/device results after any update. |
+| Must | Safe QA fixes and automated SDK 58 dependency maintenance are complete; run the remaining device smoke tests before the review build. | Regressions pass; record exact dependency-check outcome and native bundle/device results after any update. |
 | Must | Verify hosted favourites setup and two-account isolation using the existing owner-run procedure; confirm working email login/confirmation for the review account. | Owner records dashboard/migration state and real account A/B results; no secrets in notes. |
 | Must | Run the find-a-bike task on a physical iPhone from a restored session, including Map/List, selection, details and Directions. | Record unassisted completion, time against the 10-second goal, wrong turns and failures in Review feedback. |
 | Must | Test first-load failure, cached offline recovery, retry cooldown, Saved write failure and sign-out/account switch. | Actual device observations and recovery outcomes. |

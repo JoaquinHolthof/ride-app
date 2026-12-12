@@ -2,13 +2,59 @@
 
 A mobile-first React Native / Expo app for AP University's Minor Visual Code assignment. Built with Expo SDK 58, Expo Router and TypeScript, using the original carbon/forest/electric-lime design in `MOODBOARD.md`.
 
+## Current readiness — Lessons 09 & 10, 2026-12-12
+
+Feature freeze. See [FINAL_READINESS.md](docs/FINAL_READINESS.md) for the current release-polish results, all ten audit requirements, branding inventory, demo sequence and backup video checklist. **127 tests, lint (zero errors/warnings), TypeScript, Expo compatibility, dependency-tree validation and iOS/Android Hermes exports pass.** The seven recommendations were compared and resolved within SDK 58 (Expo 58.1.3 / RN 0.88.2); Supabase and Maps versions remain unchanged. Three moderate npm audit entries remain in Expo's fingerprint/minimatch chain.
+
+Saved writes go to Supabase with the authenticated owner's UUID; only temporary account-scoped state lives on the client. Hosted persistence/RLS and current-device behaviour remain unverified. App name is RIDE, but launcher/favicon assets still show Expo and no RIDE splash image is configured. [Original artwork paths, exact delivery sizes and configuration instructions](assets/branding/README.md) are ready; actual artwork is still missing. List now stays mounted across Map/List to preserve native scroll state; physical offset/gesture/accessibility verification remains pending. No new features, Supabase settings/schema changes, commits or pushes.
+
+## Setup from a fresh checkout
+
+This audit ran with Node **24.15.0**, npm **12.2.1** and Expo SDK **58**. Use an SDK 58-compatible Expo Go installation for email/password and native map testing; Google/app-scheme callbacks require an already configured development build. Actual device compatibility must be confirmed on the intended phone.
+
+```powershell
+npm ci
+if (-not (Test-Path -LiteralPath .env.local)) {
+  Copy-Item -LiteralPath .env.example -Destination .env.local
+}
+# Edit .env.local with your project's URL and publishable client key.
+# Review the auth and favourites setup guides below before first use.
+npx expo start --clear
+```
+
+Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_KEY`; never use a service-role/secret key. The optional `EXPO_PUBLIC_AUTH_EMAIL_REDIRECT_URL` must be a real owned HTTPS landing page. [AUTH_SETUP.md](docs/AUTH_SETUP.md) explains email confirmation, redirects and development-build Google setup. [FAVOURITES_SETUP.md](docs/FAVOURITES_SETUP.md) explains the owner-run migration/readback and two-account checks. Do not reapply SQL blindly; no remote SQL was executed by this audit. Scan Metro's QR code, use a confirmed test account and verify Explore → detail → Saved → Account. Restart Metro after changing environment values. Use `npx expo start --tunnel` only if LAN discovery fails.
+
+```powershell
+npm run lint
+npm test
+npx tsc --noEmit
+npx expo install --check
+npx expo export --platform ios --platform android --output-dir .expo/release-polish-export
+```
+
+The lockfile is included. `npm ci` instructions are documented; a fresh installation was not repeated during this audit. Native exports compile JavaScript/Hermes and do not install an app or validate launcher assets. Before hand-in, collect current phone/user-review evidence, slides, screenshots, backup video and a secrets-free source ZIP without `node_modules`, `.env.local`, `.git` or generated exports. GitHub origin and meaningful local history exist; remote visibility, collaborator access and final synchronization are not verified. Do not upload or push without authorization.
+
+## Runtime warning fixes — 2026-12-03
+
+Migrated Supabase to its installed lockless coordination and all three Router layouts to `anchor`. SecureStore serialization, PKCE callbacks, protected routes and account isolation remain intact. Auth transport now has a 10-second deadline; stalled startup reaches the existing Retry screen after 15 seconds. Native refresh waits for a session, follows AppState and ignores duplicate foreground events. No packages or versions changed in this task.
+
+**Validation on 2026-12-03:** all **123 tests**, TypeScript, Expo dependency check and iOS/Android Hermes exports pass. The configured hostname resolves from this workstation and Auth health returns HTTP 200 with the configured publishable key. This does **not** establish the cause of the earlier iPhone DNS failure. See [the warning-by-warning findings, regression evidence and phone checks](docs/RUNTIME_WARNINGS.md). No credentials were logged, remote settings changed, commits made or pushes performed.
+
+## SDK 58 dependency compatibility — 2026-12-03
+
+All seven Expo-recommended updates are installed; the project remains on **SDK 58** (Expo package **58.1.1**, resolved SDK **58.0.0**). React Native **0.88.1**, Maps **1.29.11** and Supabase **2.119.2** stay unchanged. No UI, feature, authentication, database or app-configuration changes.
+
+**Dependency-audit validation:** 104 tests, TypeScript, Expo dependency check, full dependency-tree check and iOS/Android Hermes exports passed. A compatible transitive `cross-spawn` update clears the critical Windows tooling advisory; **three moderate fingerprint/minimatch findings remain**. No forced fix or SDK migration was used.
+
+See [the exact version table, compatibility risks, remaining warnings and phone checks](docs/SDK58_DEPENDENCY_AUDIT.md). Restart Metro with `npx expo start --clear`; phone verification remains pending. Custom development clients need rebuilding for the updated native dependencies; Google/app-scheme OAuth still requires a configured native build. No native build, commit or push was executed.
+
 ## Lesson 08: pre-review QA — 2026-12-03
 
 Read [the complete audit](docs/LESSON08_QA.md) for the screen-state matrix, verified fixes, remaining findings, contrast measurements, exact changed files and phone review procedure. [PLAN.md](PLAN.md) now contains blank **Review feedback** fields and week 9/week 10 **Must / Should / Could** priorities. No tester observations were invented.
 
 Safe corrections preserve cached warnings during refresh, avoid fresh claims for future timestamps, offer List recovery when matching stations lack coordinates, retain attribution in Map fallback states, and improve pressed-label contrast without redesigning the app.
 
-**Current validation:** 104 tests and TypeScript pass; iOS/Android bundles export successfully. **The online Expo dependency check exits 1 with seven recommended package updates**; the exact installed/recommended versions are in the audit. No packages were changed. Earlier phase results below are dated historical evidence, not today's compatibility result.
+**Validation at the end of Lesson 08 QA:** 104 tests, TypeScript and iOS/Android exports passed; the dependency check reported seven recommended updates. That warning was resolved by the subsequent SDK 58 maintenance above. Earlier phase results below remain dated historical evidence.
 
 Native layout/VoiceOver, real task timing and hosted provider/RLS verification remain pending. No remote settings, features, commits or pushes were added. Use the existing [auth](docs/AUTH_SETUP.md) and [favourites](docs/FAVOURITES_SETUP.md) setup procedures for owner-run verification.
 
@@ -325,4 +371,4 @@ Tests use Node's built-in test runner and the existing TypeScript compiler. UI t
 5. Test an offline first launch, an unknown station ID, large system text and VoiceOver. Check disabled retry states, tap targets and scrolling. Empty/invalid-response states are covered by fixtures; do not rely on the live API becoming empty.
 6. Verify Android separately. These bundle checks do not substitute for a native build or physical-device tests.
 
-Optional GPS/locate-me, persistent favourites, Supabase and authentication remain outside this implementation slice. No commits or pushes were made automatically. See `CHECKLIST.md` for completed and pending assignment work.
+That early implementation slice deferred GPS and authentication. Current RIDE includes Supabase Auth and per-user Supabase favourites; GPS/locate-me remains deferred. Use the current readiness section above and `CHECKLIST.md` for hand-in status. No commits or pushes were made automatically.

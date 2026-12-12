@@ -12,13 +12,15 @@ import { Colors } from '@/constants/theme';
 
 export default function AuthCallbackScreen() {
   const incoming = useSyncExternalStore(callbackInbox.subscribe, callbackInbox.getSnapshot, () => null);
-  const [result, setResult] = useState<CallbackResult | null>(null);
+  const [completion, setCompletion] = useState<{ revision: number; result: CallbackResult } | null>(null);
+  const result = incoming && completion?.revision === incoming.revision ? completion.result : null;
   const { state } = useAuth();
   useEffect(() => {
     if (!incoming) return;
     let active = true;
-    setResult(null);
-    void completeAuthCallback(incoming.callback).then(value => { if (active) setResult(value); });
+    void completeAuthCallback(incoming.callback).then(result => {
+      if (active) setCompletion({ revision: incoming.revision, result });
+    });
     return () => { active = false; };
   }, [incoming]);
   const busy = Boolean(incoming) && !result;

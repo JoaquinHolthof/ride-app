@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useReducer, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
 import { Platform, useWindowDimensions } from 'react-native';
 import { router } from 'expo-router';
 import type { Station } from '@/api/citybikes';
@@ -14,7 +14,7 @@ export default function HomeScreen() {
   const [state, dispatch] = useReducer(exploreReducer, {
     ...initialExploreState, view: Platform.OS === 'web' ? 'list' : 'map',
   });
-  const region = useRef(ANTWERP_REGION);
+  const [region, setRegion] = useState(ANTWERP_REGION);
   const allStations = feed.data?.stations ?? EMPTY_STATIONS;
   const stations = useMemo(() => exploreStations(allStations, state.mode, state.query, state.filter),
     [allStations, state.mode, state.query, state.filter]);
@@ -23,12 +23,12 @@ export default function HomeScreen() {
     if (state.selectedId && !selected) dispatch({ type: 'select', value: null });
   }, [state.selectedId, selected]);
   const onSelect = useCallback((id: string) => dispatch({ type: 'select', value: id }), []);
-  const onRegionChange = useCallback((next: MapRegion) => { region.current = next; }, []);
+  const onRegionChange = useCallback((next: MapRegion) => { setRegion(next); }, []);
   const onOpen = useCallback((station: Station) => {
     dispatch({ type: 'select', value: station.id });
     router.push({ pathname: '/(tabs)/(explore)/station/[id]', params: { id: station.id, mode: state.mode } });
   }, [state.mode]);
   return <ExploreScreen feed={feed} state={state} stations={stations} selected={selected} dispatch={dispatch}
     onOpen={onOpen} onSelect={onSelect}
-    region={region.current} onRegionChange={onRegionChange} height={height} />;
+    region={region} onRegionChange={onRegionChange} height={height} />;
 }

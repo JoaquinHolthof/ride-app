@@ -2,11 +2,71 @@
 
 Sources: AP Hogeschool Minor Visual Code, Lesson 06 (Plan an App), Lesson 07 (React & React Native), plus supplied final assignment brief.
 
-Status: [x] drafted / [ ] requires work or physical verification. Mark complete only after evidence exists.
+Status: [x] evidence exists for the stated scope / [ ] requires work or verification. Source inspection, automated tests, hosted tests and device observations are distinct. Historical phase results below are not current release certification.
 
-## Lesson 08 pre-review QA — 2026-12-03 (current)
+## Final branding and release polish — 2026-12-12 (current)
 
-This section is the current evidence record. Earlier phase checklists are historical: do not recreate/reset the working app, implement obsolete local-only favourites, or infer permission to commit/push from them. Supabase/Auth scope remains authorized; hosted/device verification is separate.
+- [x] Re-audit name/slug/version/scheme, portrait/dark/carbon colours, all icon/adaptive/iOS/splash references and actual image dimensions. All configured paths and Icon Composer layers exist; existing artwork is still Expo placeholder material.
+- [x] Prepare [original RIDE branding paths and SDK 58 delivery specification](assets/branding/README.md), distinguishing required formats/platform rules from recommended pixel dimensions. No finished artwork invented.
+- [ ] Receive and inspect original RIDE assets, then configure the available files. None supplied/found; active `app.json` remains unchanged and valid. Replace iOS override and remove starter adaptive background when using solid carbon.
+- [ ] Verify launcher masks/themed icon and splash in rebuilt native preview/release apps; Expo Go/bundle exports do not establish final branding.
+- [x] Compare the seven outstanding recommendations with installed versions and upstream notes before installing. Apply the coordinated SDK 58 set through Expo CLI; exact before/after table in [FINAL_READINESS.md](docs/FINAL_READINESS.md). No forced upgrade or SDK-major change.
+- [x] Confirm Expo **58.1.3**, UI **58.1.2**, Router **58.1.0**, SecureStore **58.0.4**, StatusBar **58.0.6**, React Native **0.88.2**, Screens **4.31.0**. Supabase and Maps versions unchanged; online Expo check now **passes**.
+- [x] Correct confirmed List → Map → List remount: retain the visited list in the same viewport, disable hidden interaction/accessibility, preserve modes/search/filter/selection and map flow. Add two adapter regressions.
+- [ ] Physically confirm native scroll offset, detail/tab retention, hidden-list accessibility, map gestures, keyboard and large text. Repeat auth/Saved/offline regression checks after native package updates; rebuild custom clients as needed.
+- [x] **127 tests pass**, lint has **0 errors/warnings**, TypeScript/dependency tree pass and iOS/Android Hermes exports pass in `.expo/release-polish-export`.
+- [ ] Three moderate fingerprint/minimatch audit findings remain; 0 high/critical. No forced downgrade applied.
+- [x] Update current README/report/plan/flow and preserve all previous staged work; no Supabase configuration/schema changes, new product features, commits or pushes.
+
+## Lessons 09 & 10 final readiness — 2026-12-12 (before release polish)
+
+Audited against the ten requested checks; Lesson 09/10 slide decks were not supplied or found in this repository. See [FINAL_READINESS.md](docs/FINAL_READINESS.md) for evidence, remaining risks, presentation talking points, live demo and backup video checklist.
+
+- [x] Verify every implemented Save/Unsave path uses Supabase `public.favourites` with owner UUID; private client state is memory-only, account-scoped and cleared on sign-out. Local migration/RLS and account-race tests pass.
+- [ ] Demonstrate hosted favourites persistence after online restart and real A/B isolation; local fixtures do not establish remote deployment or policy state.
+- [x] Inspect `app.json` and all configured assets: name **RIDE**, slug **ride-app**, version **1.0.0**, scheme **rideapp**, portrait/dark/carbon configuration; all referenced asset paths exist.
+- [ ] Replace Expo launcher/adaptive/monochrome/favicon and iOS Icon Composer placeholders with approved RIDE artwork; configure a branded splash and verify it in a native release build. Current splash specifies only carbon background.
+- [x] Inspect pressed/disabled/busy feedback, source-aware freshness, native-stack/default tab transitions, stable-ID lists and tab/detail retention. Existing automated state/navigation tests pass.
+- [x] Subsequently correct the List → Map → List remount in release polish above; native offset verification remains a separate unchecked item.
+- [ ] Verify actual tab/detail scroll retention, Back/swipe, map camera, transitions, safe areas, keyboard and accessibility on current iPhone/Android builds.
+- [x] Configure missing Expo ESLint tooling; fix two lint errors and one hook warning. `npm run lint` passes with **0 errors / 0 warnings**.
+- [x] Remove unused `expo-device`, `expo-image` (and its orphaned transitive package) and unreferenced starter `splash-icon.png`. All 64 source modules remain reachable from routes/platform variants; no unused starter components remain to delete. Retain active branding placeholders and framework/native dependencies.
+- [x] Re-audit loading/empty/error/offline/retry states across all screens and overlays; distinguish cold offline failure from retained session-memory data. State matrix is in the final report.
+- [x] Update current README setup/validation, retain CityBikes attribution and manual auth/favourites setup links; broaden environment-file ignores while retaining `.env.example`.
+- [x] Verify configured GitHub origin and ten meaningful local commits; tracked environment file is only the placeholder example. Targeted tracked-source secret-pattern scan found no matches (not a full history security audit).
+- [ ] Verify remote access/visibility, collaborator `wimva` if required, and final source synchronization. Existing staged work and new unstaged changes remain; no commit/push performed.
+- [ ] Collect final screenshots, genuine UI-reference moodboard/Figma review, real user feedback/task timing, slides, rehearsed demo, backup video and secrets-free source ZIP. Historical iPhone confirmations do not verify this build.
+- [x] Regression suite: **125 passed, 0 failed** (123 existing + 2 callback result-ownership tests). TypeScript, full dependency tree, iOS/Android Hermes exports and staged/unstaged whitespace checks pass.
+- [x] Live read-only CityBikes parse: **323 stations, 0 skipped, 323 source timestamps**; point-in-time workstation result.
+- [x] Run online Expo dependency check and npm audit; record failures honestly.
+- [x] Subsequently resolve the seven Expo recommendations in release polish above; the earlier audit exited 1, but the current compatibility check passes.
+- [ ] Resolve/reassess **three moderate** fingerprint/minimatch audit entries with a compatible upstream fix; no high/critical entries. Do not apply npm's forced SDK 52 downgrade.
+- [x] Preserve feature freeze, approved moodboard, Supabase configuration/schema, auth architecture and major UI flows; preserve pre-existing staged changes. No commit, push or upload.
+
+## SDK 58 runtime warnings — 2026-12-03 (historical)
+
+- [x] Verify current configuration/OS hostname resolution and HTTPS Auth health without printing credentials: HTTP 200 with the configured publishable key. Record the separate refused direct-DNS probe and the unverified iPhone cause.
+- [x] Follow official lockless migration; remove the deprecated client lock while preserving encrypted chunk serialization and the installed SDK version.
+- [x] Reproduce legacy 0ms contention in a fixture; verify refresh single-flight, late-result rejection after sign-out/account switch, retry backoff/cooldown and expired-session persistence.
+- [x] Bound auth request/body delivery and startup restoration; deduplicate foreground refresh and serialize observer cleanup.
+- [x] Migrate three Router anchors; test installed-SDK detail Back targets and callback separation.
+- [x] **123 tests pass**, TypeScript/Expo dependency checks pass, and iOS/Android Hermes exports pass in `.expo/runtime-warning-export`; `git diff --check` passes.
+- [x] Document confirmed findings separately from external/device uncertainty in [RUNTIME_WARNINGS.md](docs/RUNTIME_WARNINGS.md). No dependency, SQL, remote configuration, commit or push changes in this task.
+- [ ] Reload and test on iPhone/Android: runtime warnings, stalled/offline restoration/recovery, rapid AppState transitions, email/Google callbacks in the appropriate build, detail Back navigation and Saved account isolation.
+
+## SDK 58 dependency maintenance — 2026-12-03
+
+- [x] Record all seven installed/recommended/resolved versions against official SDK 58 documentation in [the dependency audit](docs/SDK58_DEPENDENCY_AUDIT.md).
+- [x] Apply seven compatible direct updates through Expo CLI; keep resolved SDK 58.0.0, RN 0.88.1, Maps 1.29.11 and Supabase 2.119.2. No UI/auth/database/configuration changes.
+- [x] Update transitive cross-spawn within declared parent ranges to clear the critical Windows tooling advisory; document the three remaining moderate fingerprint/minimatch entries without force fixes or SDK changes.
+- [x] After dependency changes: **104 tests pass**, TypeScript passes, `npx expo install --check` passes, `npm ls --all` passes and iOS/Android Hermes exports pass in `.expo/sdk58-compat-export`.
+- [x] Review final lockfile/configuration scope and pass `git diff --check`; no commit or push.
+- [ ] Complete iPhone/Android smoke tests against the updated dependencies; use a rebuilt development client for native OAuth checks. Exports do not prove native behaviour.
+- [ ] Recheck the remaining moderate advisories when an upstream SDK 58-compatible fingerprint fix becomes available.
+
+## Lesson 08 pre-review QA — 2026-12-03
+
+This section records the pre-maintenance QA results. Earlier phase checklists are historical: do not recreate/reset the working app, implement obsolete local-only favourites, or infer permission to commit/push from them. Supabase/Auth scope remains authorized; hosted/device verification is separate.
 
 - [x] Read project guidance/plans and audit every existing screen, auth/navigation/Saved boundaries and existing tests. See [the screen-state matrix](docs/LESSON08_QA.md).
 - [x] Reproduce and fix cached-warning loss during refresh, false freshness for future timestamps, no-coordinate Map recovery, missing attribution/incorrect retry placement guidance in Map fallback states.
@@ -15,7 +75,8 @@ This section is the current evidence record. Earlier phase checklists are histor
 - [x] `npm test`: **104 passed, 0 failed** (97 existing + 7 new QA tests, including local RLS regressions).
 - [x] `npx tsc --noEmit` passes; iOS/Android Hermes exports pass in `.expo/lesson08-export`; `git diff --check` passes.
 - [x] Run online `npx expo install --check`: exit 1, seven recommended updates recorded in the QA report. No package or lockfile changes.
-- [ ] Resolve/review the seven Expo package recommendations in a coordinated SDK 58 maintenance pass and rerun checks/device smoke tests; compatibility check is **not currently passing**.
+- [x] Subsequently resolve the seven Expo package recommendations and rerun automated checks in the SDK 58 maintenance pass above; compatibility check now **passes**.
+- [ ] Complete the post-update device smoke tests separately; these remain unverified.
 - [x] Add an empty **Review feedback** template and week 9/week 10 **Must / Should / Could** action plans to PLAN.md. No invented tester observations.
 - [x] Separate confirmed fixes, source-derived UX concerns and untested assumptions in [LESSON08_QA.md](docs/LESSON08_QA.md); update current README/flow guidance.
 - [ ] Observe and time a real find-a-bike task; record actual feedback in PLAN.md. No 10-second success claim yet.
@@ -23,7 +84,7 @@ This section is the current evidence record. Earlier phase checklists are histor
 - [ ] Verify hosted favourites persistence/two-account isolation and email/Google redirects with the proper build and existing setup guides.
 - [ ] Verify Android on a physical device; successful bundles do not demonstrate native UI behaviour.
 
-No new features, redesign, dependencies, remote changes, commits or pushes in this audit.
+No new features, redesign, dependencies, remote changes, commits or pushes in the Lesson 08 QA audit itself; subsequent dependency changes are recorded above.
 
 ## Phase 1: Concept BEFORE code (Lesson 06 pp. 23–29)
 - [x] Define target user and situation (student/resident, street, hurry, one hand).
@@ -62,9 +123,9 @@ No new features, redesign, dependencies, remote changes, commits or pushes in th
 - [x] Implement the two-mode RIDE flow; name search, availability filters and list fallback (automated checks; phone verification below).
 
 ## Phase 5: Optional extra + review (Lesson 07 pp. 35–59)
-- [ ] Add local favourites with persistence on phone; test after a restart.
+- Superseded: local-only favourites were replaced by authorized Phase 4.3 Supabase favourites. Verify hosted restart persistence in the current checklist.
 - [ ] Test offline/stale, zero availability, no GPS permission and network failure.
-- [ ] Decide with instructor whether optional Supabase exercises (email, Google, database favourites) are expected in the final project. Assignment working brief explicitly says no backend/login; do not add by default.
+- Superseded: user authorization for Phase 4.3 includes Supabase Auth and the per-user favourites table; no other application tables or custom backend.
 - [ ] Create `AGENTS.md` (provided) and commit after each working step.
 - [ ] Bring the running app on a phone for design review.
 - [ ] Check font size >=16pt for body except deliberate exceptions; touch targets >=44pt.
