@@ -1,5 +1,9 @@
 # RIDE — Userflow
 
+## Native branding integration — 2026-12-14
+
+Cold launch of a rebuilt native app → centered supplied RIDE logo on carbon `#101512` → existing session restoration → existing Log In or Explore route. Preserve authentication callbacks, protected navigation and splash dismissal timing. Launcher artwork and native launch-screen configuration require a new binary; Expo Go does not verify the production splash. The portrait branding composition is not introduced as another app screen.
+
 ## Release polish — 2026-12-12
 
 Correct the confirmed List → Map → List remount while retaining existing mode, query, filter, selection, map camera and origin stacks. Keep the visited list mounted but hidden from interaction/accessibility while Map is active; cold Map entry need not mount it. Device scrolling, viewport changes and keyboard behaviour still require a physical retest. No disk persistence or new product flow is introduced.

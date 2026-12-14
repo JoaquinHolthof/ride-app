@@ -4,12 +4,12 @@
     "slug": "ride-app",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/branding/icon.png",
     "scheme": "rideapp",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#101512",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/branding/icon.png"
     },
     "android": {
       "adaptiveIcon": {
@@ -29,7 +29,10 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#101512"
+          "backgroundColor": "#101512",
+          "image": "./assets/branding/splash-logo.png",
+          "imageWidth": 200,
+          "resizeMode": "contain"
         }
       ],
       "expo-secure-store"

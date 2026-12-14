@@ -1,5 +1,9 @@
 # RIDE — Velo Reimagined
 
+## Native branding integration — 2026-12-14
+
+Preserve the approved carbon/forest/lime moodboard and all existing app settings, plugins, `rideapp` scheme, authentication and navigation. The requested final filenames are absent; the owner approved using `Ride logo.png`, then explicitly approved mechanical preparation of an opaque 1024 × 1024 carbon icon and using the unchanged logo for the centered native splash. Preserve both supplied originals, including the unused portrait `mobile-splashscreen.png`. Configure the common/iOS icon and the installed SDK 58 `expo-splash-screen` plugin with carbon `#101512`, width 200 and `contain`. Keep existing Android adaptive and web assets until suitable replacements are supplied. Verify PNG decoding, dimensions, opacity and source integrity, then run types, Expo dependency checks, lint/tests and both native bundle exports. Document native iPhone verification and remaining placeholders; no commit, push or native build/upload.
+
 ## Final branding and release polish — 2026-12-12
 
 Preserve the approved carbon/forest/lime moodboard, feature freeze and existing auth/data/navigation architecture. Inventory actual branding files and document SDK 58 formats, dimensions, safe areas and exact original-artwork paths; do not generate artwork or configure nonexistent files. Compare all seven current Expo recommendations with installed versions and upstream changes before applying the coordinated SDK 58-compatible set through Expo CLI. Correct the confirmed Explore List remount/scroll loss without changing filtering, data fetching, map gestures or routes. Run regression tests, lint, types, compatibility and native exports; update the final report with device/artwork limits. Preserve existing staged work; no Supabase settings, forced upgrades, commits or pushes.

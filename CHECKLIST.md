@@ -4,7 +4,17 @@ Sources: AP Hogeschool Minor Visual Code, Lesson 06 (Plan an App), Lesson 07 (Re
 
 Status: [x] evidence exists for the stated scope / [ ] requires work or verification. Source inspection, automated tests, hosted tests and device observations are distinct. Historical phase results below are not current release certification.
 
-## Final branding and release polish — 2026-12-12 (current)
+## Native branding integration — 2026-12-14 (current)
+
+- [x] Inspect supplied originals and get explicit owner approval for mechanical icon preparation and using the unchanged logo for the splash. Preserve the portrait composition unused.
+- [x] Configure verified `assets/branding/icon.png` (opaque 1024 × 1024 RGB PNG) for common/iOS icons and `splash-logo.png` (exact original-logo copy) through the SDK 58 splash plugin with width 200, contain and carbon `#101512`.
+- [x] Verify all active PNG paths/decode, original hashes, config preservation and iOS/Android config introspection. Keep existing plugins, scheme, auth/navigation and dependencies.
+- [x] TypeScript, Expo dependency check, lint, **127 tests** and iOS/Android Hermes exports pass; output is `.expo/branding-export`.
+- [ ] Supply final Android adaptive/monochrome/background and web favicon assets; these remain placeholders.
+- [ ] Verify home-screen icon and cold-launch splash in a rebuilt preview/release iPhone app; Expo Go is not final branding evidence. See [branding instructions](assets/branding/README.md).
+- [x] No commit, push, native build or upload performed.
+
+## Final branding and release polish — 2026-12-12 (historical)
 
 - [x] Re-audit name/slug/version/scheme, portrait/dark/carbon colours, all icon/adaptive/iOS/splash references and actual image dimensions. All configured paths and Icon Composer layers exist; existing artwork is still Expo placeholder material.
 - [x] Prepare [original RIDE branding paths and SDK 58 delivery specification](assets/branding/README.md), distinguishing required formats/platform rules from recommended pixel dimensions. No finished artwork invented.

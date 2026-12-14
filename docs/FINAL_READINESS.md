@@ -2,7 +2,22 @@
 
 Audit date: **12 December 2026** (Europe/Brussels). Feature freeze. Reviewed `AGENTS.md`, `PLAN.md`, `MOODBOARD.md`, `USERFLOW.md`, `CHECKLIST.md`, `README.md`, `LESSON08_QA.md`, implementation, assets, migration and tests. The Lesson 09/10 slide decks themselves were not supplied or found in the repository: this maps the user's ten requested requirements, not an independently verified course rubric.
 
-## Final branding and release polish — current, 12 December 2026
+## Native branding integration — current, 14 December 2026
+
+Configured common/iOS `assets/branding/icon.png` and `expo-splash-screen` with `assets/branding/splash-logo.png`, width 200, contain and carbon `#101512`. The owner approved preparing the icon mechanically from the supplied transparent logo and using that unchanged logo for the splash. Icon: opaque RGB PNG, 1024 × 1024, original mark resized proportionally to 768 × 549 and centered with padding. Splash: byte-identical 3223 × 2303 RGBA original. Both original files, including the unused portrait composition, were preserved and hash-checked. See [full asset inventory, preparation details and iPhone instructions](../assets/branding/README.md).
+
+All active PNG references exist and decode; config comparison confirms only common/iOS icon references and splash image/width/resizeMode changed. SDK 58 config introspection, TypeScript, Expo dependency check, lint, **127 tests**, and both Hermes bundle exports pass (`.expo/branding-export`). No packages, auth/navigation, schemes, remote settings, commits, pushes or uploads changed.
+
+**Remaining:** Android adaptive/monochrome/background and web favicon are still placeholders. No native binary was built and no iPhone verification was performed. Expo Go/development clients do not establish final splash behaviour. EAS/signing and an owner-chosen iOS bundle identifier still need configuring for a preview/release build.
+
+| Physical branding evidence | Result |
+| --- | --- |
+| Device / iOS version / build identifier / date | Pending |
+| Home-screen icon screenshot | Pending |
+| Cold-launch splash screenshot or recording | Pending |
+| Signed-in/out launch and existing callback smoke test | Pending |
+
+## Final branding and release polish — historical, 12 December 2026
 
 **127 tests, lint, TypeScript, Expo dependency check, dependency-tree validation and both native exports pass.** The seven outstanding package recommendations are resolved within SDK 58. The confirmed List → Map → List remount defect is corrected. Original branding artwork, physical-device verification, hosted database proof and presentation evidence remain outstanding. No product features, Supabase settings, auth architecture, forced upgrades, commits or pushes were introduced.
 

@@ -2,7 +2,13 @@
 
 A mobile-first React Native / Expo app for AP University's Minor Visual Code assignment. Built with Expo SDK 58, Expo Router and TypeScript, using the original carbon/forest/electric-lime design in `MOODBOARD.md`.
 
-## Current readiness — Lessons 09 & 10, 2026-12-12
+## Native branding — 2026-12-14
+
+The common/iOS icon and native splash now use the supplied RIDE logo. With owner approval, `icon.png` is an opaque 1024 × 1024 carbon canvas containing the proportionally resized original mark; `splash-logo.png` is an exact copy of the original logo. The SDK 58 splash plugin uses width 200, contain and `#101512`. Android adaptive icons and the web favicon remain placeholders. Existing configuration, auth and navigation are preserved.
+
+PNG/config validation, TypeScript, Expo dependency check, lint, **127 tests** and iOS/Android Hermes exports pass. See [asset details and iPhone build/verification steps](assets/branding/README.md). Expo Go cannot validate the final native splash or replace its own home-screen icon; a rebuilt preview/production app is required. No native build/device verification, commit, push or upload was performed.
+
+## Previous readiness — Lessons 09 & 10, 2026-12-12
 
 Feature freeze. See [FINAL_READINESS.md](docs/FINAL_READINESS.md) for the current release-polish results, all ten audit requirements, branding inventory, demo sequence and backup video checklist. **127 tests, lint (zero errors/warnings), TypeScript, Expo compatibility, dependency-tree validation and iOS/Android Hermes exports pass.** The seven recommendations were compared and resolved within SDK 58 (Expo 58.1.3 / RN 0.88.2); Supabase and Maps versions remain unchanged. Three moderate npm audit entries remain in Expo's fingerprint/minimatch chain.
 
